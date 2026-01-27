@@ -1,0 +1,11 @@
+.Services {
+  min-height: 100vh;
+  padding: 100px 0;
+}
+
+.Services .container {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 40px 20px;
+}

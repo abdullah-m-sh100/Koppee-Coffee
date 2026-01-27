@@ -1,0 +1,62 @@
+.ContactSection {
+  min-height: 100vh;
+  padding: 100px 0;
+}
+.ContactSection .row {
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 100px;
+  padding: 0 20px;
+}
+.ContactSection .row hr {
+  border: none;
+  height: 100px;
+  width: 2px;
+  background-color: #da9f5b;
+}
+.ContactSection .row svg {
+  color: #da9f5b;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+.ContactSection .row p {
+  font-size: 18px;
+}
+.ContactSection .row .col {
+  cursor: pointer;
+  transition: 0.3s;
+}
+.ContactSection .row .col:hover {
+  transform: scale(1.1);
+}
+@media (max-width: 1024px) {
+  .ContactSection .row {
+    gap: 80px;
+  }
+  .ContactSection .row hr {
+    width: 1.5px;
+  }
+  .ContactSection .row svg {
+    font-size: 30px;
+  }
+  .ContactSection .row p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 768px) {
+    .ContactSection .title-section  .detals{
+        font-size: 25px;
+    }
+  .ContactSection .row {
+    gap: 30px;
+    flex-direction: column;
+  }
+  .ContactSection .row hr {
+    width: 100px;
+    height: 1.5px;
+  }
+
+}

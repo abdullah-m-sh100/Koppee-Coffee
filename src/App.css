@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+}
+body {
+  background-color: #fffbf2;
+  font-family: "Roboto", sans-serif;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.title-section .line {
+  height: 100px;
+  width: 1.7px;
+  background-color: #da9f5b;
+}
+.title-section .title {
+  letter-spacing: 5px;
+  font-size: 24px;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: #da9f5b;
+}
+.title-section .detals {
+  font-size: 56px;
+}
+@media (max-width: 768px) {
+  .title-section .line {
+    height: 50px;
+    width: 1.5px;
+  }
+  .title-section .title {
+    font-size: 20px;
+  }
+  .title-section .detals {
+    font-size: 30px;
+  }
+}
+
+/* sm: 640px */
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+/* md: 768px */
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+/* lg: 1024px */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+/* xl: 1280px */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1150px;
+  }
+}
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}

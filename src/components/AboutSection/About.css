@@ -1,0 +1,109 @@
+.About {
+  min-height: 100vh;
+  padding: 100px 0;
+}
+.About .row .col-1,
+.About .row .col-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 15px;
+}
+.About .row {
+  display: flex;
+  margin-top: 50px;
+}
+.About .row .col-2 {
+  max-width: 500px;
+}
+.About .row .col-2 img {
+  width: 100%;
+}
+.About .row .col-1 h1,
+.About .row .col-3 h1 {
+  font-size: 40px;
+}
+.About .row .col-1 h3 {
+  font-size: 20px;
+  font-weight: 400;
+  max-width: 350px;
+}
+.About .row .col-1 p,
+.About .row .col-3 p {
+  max-width: 350px;
+  font-size: 18px;
+  font-weight: 300;
+  color: #555555;
+  line-height: 1.6;
+}
+.About .row .col-1 button,
+.About .row .col-3 button {
+  color: white;
+  font-size: 17px;
+  padding: 15px 30px;
+  border: none;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.About .row .col-1 button {
+  background-color: #33211d;
+}
+.About .row .col-1 button:hover {
+  background-color: #1b110f;
+}
+.About .row .col-3 button {
+  background-color: #da9f5b;
+}
+
+.About .row .col-3 button:hover {
+  background-color: #d38d3c;
+}
+.About .row .col-3 ul li {
+  line-height: 1.8;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 18px;
+}
+.About .row .col-3 ul li svg {
+  color: #da9f5b;
+  font-size: 20px;
+}
+@media (max-width: 1280px) {
+  .About .row {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .About .row .col-1 h3 {
+    max-width: 90%;
+  }
+  .About .row .col-1 p,
+  .About .row .col-3 p {
+    max-width: 90%;
+  }
+}
+@media (max-width: 768px) {
+  .About {
+    padding: 50px 0;
+  }
+  .About .row {
+    margin-top: 30px;
+  }
+  .About .row .col-1 h1,
+  .About .row .col-3 h1 {
+    font-size: 30px;
+  }
+  .About .row .col-1 h3 {
+    font-size: 15px;
+  }
+  .About .row .col-1 p,
+  .About .row .col-3 p {
+    font-size: 13px;
+  }
+  .About .row .col-1 button,
+  .About .row .col-3 button {
+    font-size: 13px;
+  }.About .row .col-3 ul li {
+  font-size: 14px;
+}
+}

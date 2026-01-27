@@ -1,0 +1,25 @@
+.Testimonial {
+  min-height: 100vh;
+  margin-top: 100px;
+}
+.Testimonial .container {
+  margin-top: 50px;
+}
+.Testimonial .swiper {
+  min-height: 38vh;
+}
+.Testimonial .swiper-pagination {
+  bottom: 100px;
+}
+.Testimonial .swiper-pagination .swiper-pagination-bullet {
+  height: 20px;
+  width: 20px;
+  background-color: #da9f5b;
+  opacity: 1;
+  transition: 0.3s;
+}
+.Testimonial .swiper-pagination .swiper-pagination-bullet-active{
+    background-color: #33211d;
+    width: 40px;
+    border-radius: 50px;
+}

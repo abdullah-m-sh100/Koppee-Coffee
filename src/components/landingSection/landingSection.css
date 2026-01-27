@@ -1,0 +1,44 @@
+.landingSection {
+  height: 60vh;
+  background-image: url(../../assets/bg.jpg);
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.landingSection::before {
+  content: "";
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  position: absolute;
+  background-color: rgba(51, 33, 29, 0.9);
+  z-index: 4;
+}
+.landingSection .texts {
+  z-index: 1000000;
+  text-align: center;
+}
+.landingSection .texts h1 {
+  font-size: 54px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.landingSection .texts .row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.landingSection .texts .row p{
+    color: white;
+}
+.landingSection .texts .row .linkToHome{
+    cursor: pointer;
+}
+.landingSection .texts .row .linkToHome:hover{
+    text-decoration: underline;
+}

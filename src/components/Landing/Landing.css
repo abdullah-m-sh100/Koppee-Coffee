@@ -1,0 +1,77 @@
+.Landing {
+  position: relative;
+}
+.Landing::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background-image: url(../../assets/overlay-bottom.png);
+  z-index: 1000;
+}
+.Landing img {
+  width: 100%;
+}
+.Landing .color-overflow {
+  width: 100%;
+  height: 100%;
+  background: rgba(51, 33, 29, 0.7);
+  position: absolute;
+  top: 0;
+  z-index: 1;
+}
+.Landing .text {
+  z-index: 5;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.Landing .text h2 {
+  color: #da9f5b;
+  font-size: 30px;
+  font-weight: 500;
+}
+.Landing .text h1 {
+  font-size: 130px;
+}
+.Landing .text h3 {
+  font-size: 30px;
+}
+
+.Landing .swiper-button-next,
+.Landing .swiper-button-prev {
+  padding: 0 100px;
+}
+.Landing .swiper-button-next::after,
+.Landing .swiper-button-prev::after {
+  color: #ebe9e9;
+  font-size: 30px;
+}
+
+@media (max-width: 768px) {
+.Landing .text h2 {
+  font-size: 13px;
+}
+.Landing .text h1 {
+  font-size: 50px;
+}
+.Landing .text h3 {
+  font-size: 13px;
+}
+.Landing .swiper-button-next,
+.Landing .swiper-button-prev {
+  padding: 0 10px;
+}
+.Landing .swiper-button-next::after,
+.Landing .swiper-button-prev::after {
+  font-size: 16px;
+}
+}

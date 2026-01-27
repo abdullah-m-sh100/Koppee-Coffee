@@ -1,0 +1,119 @@
+.Offer {
+  min-height: 80vh;
+  padding: 50px;
+  background-image: url(../../assets/bg.jpg);
+  background-size: cover;
+  position: relative;
+}
+.Offer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background-image: url(../../assets/overlay-top.png);
+  z-index: 1000;
+}
+.Offer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background-image: url(../../assets/overlay-bottom.png);
+  z-index: 1000;
+}
+.Offer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+.Offer .color-overflow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(51, 33, 29, 0.9);
+  z-index: 0;
+}
+.Offer .text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.Offer .text h1 {
+  font-size: 80px;
+  font-weight: 800;
+  color: #da9f5b;
+}
+.Offer .text h2 {
+  font-size: 40px;
+}
+.Offer .text p {
+  font-size: 25px;
+}
+.Offer .text form {
+  height: 60px;
+  width: 360px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Montserrat", sans-serif;
+  margin-top: 30px;
+}
+.Offer .text form input {
+  height: 100%;
+  flex: 1;
+  padding: 0 15px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+}
+.Offer .text form input::placeholder {
+  color: #a6a6a6;
+  font-weight: 300;
+}
+.Offer .text form button {
+  height: 100%;
+  padding: 0 20px;
+  font-size: 18px;
+  border: none;
+  background-color: rgb(218, 159, 91);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.Offer .text form button:hover {
+  background-color: rgb(211, 141, 60);
+}
+@media (max-width: 768px) {
+  .Offer .text h1 {
+    font-size: 50px;
+  }
+  .Offer .text h2 {
+    font-size: 25px;
+  }
+  .Offer .text p {
+    margin-top: 10px;
+    font-size: 20px;
+  }
+  .Offer .text form {
+    height: 50px;
+    width: 300px;
+  }
+}
