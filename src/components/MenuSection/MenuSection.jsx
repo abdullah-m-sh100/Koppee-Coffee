@@ -1,46 +1,38 @@
 import { Menu_info } from "../../assets/info";
 import Menu_Card from "../Menu_Card/Menu_Card";
+import SectionTitle from "../SectionTitle/SectionTitle";
+import Reveal from "../Reveal/Reveal";
 import "./Menu.css";
+
+const groups = [
+  { id: "hot", title: "Hot Coffee" },
+  { id: "cold", title: "Cold Coffee" },
+];
 
 export default function MenuSection() {
   return (
-    <div className="Menu">
-      <div className="title-section">
-        <div className="line"></div>
-        <h2 className="title">Menu & Pricing</h2>
-        <h3 className="detals">Competitive Pricing</h3>
-      </div>
+    <section className="Menu section">
       <div className="container">
-        <div className="hotCoffee">
-          <h1>Hot Coffee</h1>
-          <div className="minuCoffee">
-            {Menu_info.map((m) => (
-              <Menu_Card
-                key={m.id}
-                img={m.img}
-                name={m.name}
-                desorption={m.desorption}
-                price={m.price}
-              />
-            ))}
-          </div>
+        <SectionTitle kicker="Menu & Pricing" title="Competitive Pricing" />
+        <div className="columns">
+          {groups.map((g, i) => (
+            <Reveal key={g.id} className="group" delay={i * 120}>
+              <h3>{g.title}</h3>
+              <div className="minuCoffee">
+                {Menu_info.map((m) => (
+                  <Menu_Card
+                    key={m.id}
+                    img={m.img}
+                    name={m.name}
+                    desorption={m.desorption}
+                    price={m.price}
+                  />
+                ))}
+              </div>
+            </Reveal>
+          ))}
         </div>
-        <div className="coldCoffee">
-          <h1>Cold Coffee</h1>
-          <div className="minuCoffee">
-            {Menu_info.map((m) => (
-              <Menu_Card
-                key={m.id}
-                img={m.img}
-                name={m.name}
-                desorption={m.desorption}
-                price={m.price}
-              />
-            ))}
-          </div>
-        </div>
-       
       </div>
-    </div>
+    </section>
   );
 }

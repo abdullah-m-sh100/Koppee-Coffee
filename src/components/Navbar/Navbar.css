@@ -1,74 +1,193 @@
 .Navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  color: var(--on-dark);
+}
+
+/* glass layer lives on a pseudo-element so the mobile drawer (position: fixed)
+   is not trapped inside a backdrop-filter containing block */
+.Navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 17, 14, 0.8);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.Navbar.scrolled::before {
+  opacity: 1;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .Navbar::before {
+    background: rgba(28, 17, 14, 0.96);
+  }
+}
+
+.Navbar .bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 50px;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 9999;
-  color: white;
+  height: var(--nav-h);
+  transition: height 0.3s var(--ease);
 }
+.Navbar.scrolled .bar {
+  height: 68px;
+}
+
+/* wordmark */
 .Navbar .logo {
-  font-size: 30px;
-  font-weight: 600;
-  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff;
 }
+.Navbar .logo svg {
+  color: var(--gold);
+  font-size: 1.25rem;
+  transition: transform 0.4s var(--ease);
+}
+.Navbar .logo:hover svg {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+/* links */
 .Navbar ul {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: clamp(20px, 2.6vw, 40px);
 }
-.Navbar ul li {
-  color: white;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 500;
-  cursor: pointer;
-  transition: 0.3s;
+.Navbar ul a:not(.btn) {
+  position: relative;
+  display: block;
+  padding: 8px 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark);
+  transition: color 0.25s;
 }
-.Navbar ul li:hover {
-  color: #da9f5b;
+.Navbar ul a:not(.btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
 }
-.Navbar .bars {
+.Navbar ul a:not(.btn):hover,
+.Navbar ul a.active {
+  color: var(--gold);
+}
+.Navbar ul a:not(.btn):hover::after,
+.Navbar ul a.active::after {
+  transform: scaleX(1);
+}
+.Navbar .cta .btn {
+  min-height: 44px;
+  padding: 0 24px;
+  font-size: 0.75rem;
+}
+
+.Navbar .bars,
+.Navbar .scrim {
   display: none;
-  cursor: pointer;
-  font-size: 30px;
 }
-.closeIcon {
-  display: none;
-  font-size: 25px;
-  width: 100%;
-  text-align: end;
-  cursor: pointer;
-}
+
+/* ---------- tablet & mobile: slide-in drawer ---------- */
 @media (max-width: 1024px) {
-  .Navbar {
-    position: relative;
-    background-color: #34211d;
-    
-  }
-  .Navbar .logo{
-    font-size: 16px;
+  .Navbar .logo {
+    font-size: 1.3rem;
   }
   .Navbar .bars {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(28, 17, 14, 0.35);
+    color: #fff;
+    font-size: 1.6rem;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+  .Navbar .bars:hover {
+    border-color: var(--gold);
+  }
+
+  .Navbar .scrim {
     display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(12, 7, 5, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .Navbar.open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .Navbar nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: min(330px, 86vw);
+    height: 100vh;
+    height: 100dvh;
+    padding: 104px 34px 40px;
+    background: var(--espresso-900);
+    box-shadow: -30px 0 60px -20px rgba(0, 0, 0, 0.5);
+    transform: translateX(104%);
+    visibility: hidden;
+    transition:
+      transform 0.4s var(--ease),
+      visibility 0.4s;
+    overflow-y: auto;
+  }
+  .Navbar.open nav {
+    transform: none;
+    visibility: visible;
   }
   .Navbar ul {
-    position: fixed;
     flex-direction: column;
-    align-items: start;
-    left: -300px;
-    top: 0;
-    width: 300px;
-    height: 100vh;
-    padding: 40px;
-    background-color: #34211d;
-    transition: 0.3s;
+    align-items: stretch;
+    gap: 4px;
   }
-  .Navbar ul.active {
-    left: 0;
+  .Navbar ul a:not(.btn) {
+    padding: 14px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .closeIcon {
-    display: block;
+  .Navbar ul a:not(.btn)::after {
+    display: none;
+  }
+  .Navbar .cta {
+    margin-top: 22px;
+  }
+  .Navbar .cta .btn {
+    width: 100%;
   }
 }

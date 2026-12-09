@@ -1,16 +1,18 @@
+import { FaQuoteLeft } from "react-icons/fa";
 import "./Client_Card.css";
 
 export default function Client_Card(prop) {
   return (
-    <div className="Client_Card">
-      <div className="Client-row">
-        <img src={prop.img} alt="" />
+    <figure className="Client_Card">
+      <FaQuoteLeft className="quote" aria-hidden="true" />
+      <blockquote>{prop.desorption}</blockquote>
+      <figcaption className="Client-row">
+        <img src={prop.img} alt="" width="100" height="100" loading="lazy" decoding="async" />
         <div className="Client-title">
-          <h2>{prop.name}</h2>
-          <h3>{prop.Profession}</h3>
+          <strong>{prop.name}</strong>
+          <span>{prop.Profession}</span>
         </div>
-      </div>
-        <p>{prop.desorption}</p>
-    </div>
+      </figcaption>
+    </figure>
   );
 }

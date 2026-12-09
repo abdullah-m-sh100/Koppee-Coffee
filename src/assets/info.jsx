@@ -1,8 +1,8 @@
 // service images
-import service_1 from "./service-1.jpg";
-import service_2 from "./service-2.jpg";
-import service_3 from "./service-3.jpg";
-import service_4 from "./service-4.jpg";
+import service_1 from "./service-1.webp";
+import service_2 from "./service-2.webp";
+import service_3 from "./service-3.webp";
+import service_4 from "./service-4.webp";
 
 // icons
 import { FaTruck } from "react-icons/fa";
@@ -11,15 +11,15 @@ import { FaMedal } from "react-icons/fa6";
 import { MdOutlineWindow } from "react-icons/md";
 
 // service images
-import menu_1 from "./menu-1.jpg";
-import menu_2 from "./menu-2.jpg";
-import menu_3 from "./menu-3.jpg";
+import menu_1 from "./menu-1.webp";
+import menu_2 from "./menu-2.webp";
+import menu_3 from "./menu-3.webp";
 
 // Clients images
-import Client_1 from "./testimonial-1.jpg";
-import Client_2 from "./testimonial-2.jpg";
-import Client_3 from "./testimonial-3.jpg";
-import Client_4 from "./testimonial-4.jpg";
+import Client_1 from "./testimonial-1.webp";
+import Client_2 from "./testimonial-2.webp";
+import Client_3 from "./testimonial-3.webp";
+import Client_4 from "./testimonial-4.webp";
 
 export let services_info = [
   {
@@ -68,7 +68,7 @@ export let Menu_info = [
   {
     id: 2,
     img: menu_2,
-    name: "Chocolete Coffee",
+    name: "Chocolate Coffee",
     desorption:
       "Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor",
     price: "$5",

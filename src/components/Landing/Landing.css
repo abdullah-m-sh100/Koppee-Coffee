@@ -1,77 +1,189 @@
 .Landing {
   position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: max(100svh, 600px);
+  padding: calc(var(--nav-h) + 24px) 0 96px;
+  color: #fff;
+  background: var(--espresso-950);
+  isolation: isolate;
+  overflow: hidden;
 }
+
+/* cross-fading photos */
+.Landing .slide {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.Landing .slide.is-active {
+  opacity: 1;
+}
+.Landing .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center;
+}
+.Landing .slide.is-active img {
+  animation: hero-zoom 9s ease-out both;
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* readable text over any photo */
+.Landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(28, 17, 14, 0.94) 0%, rgba(28, 17, 14, 0.72) 42%, rgba(28, 17, 14, 0.12) 100%),
+    linear-gradient(0deg, rgba(28, 17, 14, 0.55), transparent 40%);
+}
+
+/* torn-paper edge from the original identity */
 .Landing::after {
   content: "";
   position: absolute;
-  bottom: 0;
   left: 0;
+  bottom: -1px;
   width: 100%;
   height: 15px;
-  background-image: url(../../assets/overlay-bottom.png);
-  z-index: 1000;
+  background: url(../../assets/overlay-bottom.png) repeat-x bottom left;
 }
-.Landing img {
-  width: 100%;
-}
-.Landing .color-overflow {
-  width: 100%;
-  height: 100%;
-  background: rgba(51, 33, 29, 0.7);
-  position: absolute;
-  top: 0;
-  z-index: 1;
-}
+
+/* ---------- copy ---------- */
 .Landing .text {
-  z-index: 5;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  animation: hero-rise 1s var(--ease) both;
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.Landing .text h2 {
   display: flex;
   align-items: center;
-  flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
-.Landing .text h2 {
-  color: #da9f5b;
-  font-size: 30px;
-  font-weight: 500;
-}
-.Landing .text h1 {
-  font-size: 130px;
-}
-.Landing .text h3 {
-  font-size: 30px;
-}
-
-.Landing .swiper-button-next,
-.Landing .swiper-button-prev {
-  padding: 0 100px;
-}
-.Landing .swiper-button-next::after,
-.Landing .swiper-button-prev::after {
-  color: #ebe9e9;
-  font-size: 30px;
-}
-
-@media (max-width: 768px) {
-.Landing .text h2 {
-  font-size: 13px;
+.Landing .text h2::before {
+  content: "";
+  width: 44px;
+  height: 2px;
+  background: var(--gold);
 }
 .Landing .text h1 {
-  font-size: 50px;
+  font-size: clamp(4.4rem, 15vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  margin-top: 6px;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
 }
 .Landing .text h3 {
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  color: var(--on-dark);
 }
-.Landing .swiper-button-next,
-.Landing .swiper-button-prev {
-  padding: 0 10px;
+.Landing .text h3 span::before,
+.Landing .text h3 span::after {
+  content: "\2726";
+  color: var(--gold);
+  font-style: normal;
+  font-size: 0.7em;
+  margin-inline: 0.7em;
+  vertical-align: 0.12em;
 }
-.Landing .swiper-button-next::after,
-.Landing .swiper-button-prev::after {
-  font-size: 16px;
+.Landing .text h3 span::before {
+  margin-left: 0;
 }
+.Landing .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* ---------- slide dots ---------- */
+.Landing .dots {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+}
+.Landing .dots button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.Landing .dots button::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.4);
+  transition:
+    background-color 0.3s,
+    transform 0.3s var(--ease);
+}
+.Landing .dots button:hover::before {
+  background: rgba(255, 255, 255, 0.8);
+}
+.Landing .dots button.is-active::before {
+  background: var(--gold);
+  transform: scaleY(1.4);
+}
+
+@media (max-width: 700px) {
+  .Landing {
+    align-items: end;
+    padding-bottom: 110px;
+  }
+  .Landing::before {
+    background: linear-gradient(0deg, rgba(28, 17, 14, 0.96) 0%, rgba(28, 17, 14, 0.7) 50%, rgba(28, 17, 14, 0.2) 100%);
+  }
+  .Landing .slide img {
+    object-position: center top;
+  }
+  .Landing .actions .btn {
+    flex: 1 1 100%;
+  }
+  .Landing .dots {
+    left: var(--gutter);
+    transform: none;
+    bottom: 36px;
+  }
 }

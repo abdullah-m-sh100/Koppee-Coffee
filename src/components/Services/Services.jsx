@@ -1,25 +1,27 @@
 import { services_info } from "../../assets/info";
 import Serv_Card from "../Serv_Card/Serv_Card";
+import SectionTitle from "../SectionTitle/SectionTitle";
+import Reveal from "../Reveal/Reveal";
 import "./Services.css";
+
 export default function Services() {
   return (
-    <div className="Services">
-      <div className="title-section">
-        <div className="line"></div>
-        <h2 className="title">Our Services</h2>
-        <h3 className="detals">Fresh & Organic Beans</h3>
-      </div>
+    <section className="Services section">
       <div className="container">
-        {services_info.map((service) => (
-          <Serv_Card
-            key={service.id}
-            img={service.img}
-            name={service.name}
-            desorption={service.desorption}
-            icon={service.icon}
-          />
-        ))}
+        <SectionTitle kicker="Our Services" title="Fresh & Organic Beans" />
+        <div className="grid">
+          {services_info.map((service, i) => (
+            <Reveal key={service.id} delay={i * 90}>
+              <Serv_Card
+                img={service.img}
+                name={service.name}
+                desorption={service.desorption}
+                icon={service.icon}
+              />
+            </Reveal>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

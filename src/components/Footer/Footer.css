@@ -1,146 +1,146 @@
 .Footer {
-  background-image: url(../../assets/bg.jpg);
   position: relative;
-  z-index: 0;
+  margin-top: 15px;
+  color: var(--on-dark);
+  background: var(--espresso-950) url(../../assets/bg.webp) center / cover;
+  isolation: isolate;
 }
 .Footer::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 15px;
-  background-image: url(../../assets/overlay-top.png);
-  z-index: 1000;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(39, 25, 21, 0.93), rgba(28, 17, 14, 0.97));
 }
+/* torn-paper edge from the original identity */
 .Footer::after {
   content: "";
   position: absolute;
-  top: 0;
   left: 0;
-  height: 100%;
+  top: -1px;
   width: 100%;
-  background-color: rgba(51, 33, 29, 0.9);
-  z-index: -1;
+  height: 15px;
+  background: url(../../assets/overlay-top.png) repeat-x top left;
 }
 
 .Footer .sections {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
-  padding: 7rem 3rem;
-  background: url("coffee-beans.jpg") no-repeat center center;
-  background-size: cover;
-  color: white;
+  grid-template-columns: 1.15fr 1.15fr 0.9fr 1.3fr;
+  gap: clamp(28px, 4vw, 56px);
+  padding-block: clamp(64px, 8vw, 104px) clamp(40px, 5vw, 64px);
 }
 
-.Footer .sections .footer-section h3 {
-  font-size: 24px;
-  font-weight: 400;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.Footer .sections .coll-1 p {
-  display: flex;
+.Footer .brand {
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 15px;
   gap: 10px;
-  font-size: 18px;
-  font-weight: 300;
+  margin-bottom: 22px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff;
 }
-.Footer .sections .coll-2 p {
-  line-height: 1.5;
-  font-size: 18px;
-  font-weight: 300;
-}
-.Footer .sections .coll-2 .social-icons {
-  display: flex;
-  gap: 15px;
-  margin-top: 20px;
-}
-.Footer .sections .coll-2 .social-icons a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 50px;
-  height: 50px;
-  border: 1px solid white;
-  color: white;
-  font-size: 18px;
-  transition: 0.3s;
-}
-.Footer .sections .coll-2 .social-icons a:hover {
-  background-color: white;
-  color: #da9f5b;
+.Footer .brand svg {
+  color: var(--gold);
+  font-size: 1.2rem;
 }
 
-.Footer .sections .coll-3 p {
+.Footer .footer-section h3 {
+  margin-bottom: 18px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  margin-bottom: 10px;
-  font-family: "Montserrat", sans-serif;
+  color: var(--gold);
+}
+.Footer .footer-section > p,
+.Footer dd,
+.Footer dt {
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
 }
 
-.Footer .sections form {
-  height: 60px;
-  width: 360px;
-  background-color: white;
+.Footer .coll-1 p {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: "Montserrat", sans-serif;
-  margin-top: 30px;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
 }
-.Footer .sections form input {
-  height: 100%;
-  flex: 1;
-  padding: 0 15px;
-  font-size: 16px;
-  border: none;
-  outline: none;
+.Footer .coll-1 p svg {
+  flex: none;
+  color: var(--gold);
 }
-.Footer .sections form input::placeholder {
-  color: #a6a6a6;
-  font-weight: 300;
+.Footer .coll-1 a {
+  transition: color 0.25s;
 }
-.Footer .sections form button {
-  height: 100%;
-  padding: 0 20px;
-  font-size: 18px;
-  border: none;
-  background-color: rgb(218, 159, 91);
-  transition: 0.3s;
-  cursor: pointer;
+.Footer .coll-1 a:hover {
+  color: var(--gold);
 }
-.Footer .sections form button:hover {
-  background-color: rgb(211, 141, 60);
+
+.Footer .coll-2 .social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+.Footer .coll-2 .social-icons a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-size: 1rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease);
+}
+.Footer .coll-2 .social-icons a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso-950);
+  transform: translateY(-3px);
+}
+
+.Footer dl {
+  display: grid;
+  gap: 18px;
+}
+.Footer dt {
+  font-weight: 600;
+  color: #fff;
+}
+
+.Footer .coll-4 .pill-form {
+  margin-top: 22px;
 }
 
 .Footer .copyright {
-  text-align: center;
-  color: white;
-  padding: 20px;
-  font-family: "Montserrat", sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
-.Footer hr {
-  border: none;
-  height: 1px ;
-  background-color: rgba(255, 255, 255, 0.2);
+.Footer .copyright .container {
+  padding-block: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--on-dark-muted);
 }
 .Footer .copyright span {
-  font-weight: 600;
-  color: #da9f5b;
-  text-decoration: none;
-  cursor: pointer;
-}
-.Footer .copyright span:hover {
-  text-decoration: underline;
+  font-weight: 700;
+  color: var(--gold);
 }
 
-@media (max-width: 768px) {
-
-.Footer .sections  form {
-    height: 50px;
-    width: 300px;
+@media (max-width: 1024px) {
+  .Footer .sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .Footer .sections {
+    grid-template-columns: 1fr;
   }
 }

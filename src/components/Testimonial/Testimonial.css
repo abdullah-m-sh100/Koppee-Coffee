@@ -1,25 +1,99 @@
-.Testimonial {
-  min-height: 100vh;
-  margin-top: 100px;
+.Testimonial .track {
+  --gap: 24px;
+  display: flex;
+  gap: var(--gap);
+  padding: 8px 4px 28px; /* room for card shadows */
+  margin: -8px -4px 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-.Testimonial .container {
-  margin-top: 50px;
+.Testimonial .track::-webkit-scrollbar {
+  display: none;
 }
-.Testimonial .swiper {
-  min-height: 38vh;
+.Testimonial .track > * {
+  flex: 0 0 calc((100% - var(--gap) * 2) / 3);
+  scroll-snap-align: start;
 }
-.Testimonial .swiper-pagination {
-  bottom: 100px;
+
+.Testimonial .controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
 }
-.Testimonial .swiper-pagination .swiper-pagination-bullet {
-  height: 20px;
-  width: 20px;
-  background-color: #da9f5b;
+.Testimonial .arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--espresso);
+  font-size: 0.85rem;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease);
+}
+.Testimonial .arrow:hover:not(:disabled) {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+.Testimonial .arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.Testimonial .pager {
+  display: flex;
+  align-items: center;
+}
+.Testimonial .pager button {
+  position: relative;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.Testimonial .pager button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  background: var(--gold);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.35s var(--ease),
+    background-color 0.3s,
+    opacity 0.3s;
+}
+.Testimonial .pager button:hover::before {
   opacity: 1;
-  transition: 0.3s;
 }
-.Testimonial .swiper-pagination .swiper-pagination-bullet-active{
-    background-color: #33211d;
-    width: 40px;
-    border-radius: 50px;
+.Testimonial .pager button.is-active::before {
+  width: 26px;
+  background: var(--espresso);
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .Testimonial .track > * {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 620px) {
+  .Testimonial .track > * {
+    flex-basis: 88%;
+  }
 }

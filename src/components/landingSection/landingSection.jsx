@@ -3,16 +3,17 @@ import "./landingSection.css";
 
 export default function LandingSection({ name }) {
   return (
-    <div className="landingSection">
-      <div className="texts">
+    <section className="landingSection">
+      <div className="container texts">
         <h1>{name}</h1>
-        <div className="row">
-          <Link to="/">
-            <p className="linkToHome">Home</p>
+        <nav className="row" aria-label="Breadcrumb">
+          <Link to="/" className="linkToHome">
+            Home
           </Link>
-          /<p>{name}</p>
-        </div>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{name}</span>
+        </nav>
       </div>
-    </div>
+    </section>
   );
 }

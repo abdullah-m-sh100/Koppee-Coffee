@@ -1,11 +1,8 @@
-.Services {
-  min-height: 100vh;
-  padding: 100px 0;
-}
-
-.Services .container {
-  margin-top: 50px;
+.Services .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  gap: 40px 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 28px;
+}
+.Services .grid > * {
+  display: flex;
 }

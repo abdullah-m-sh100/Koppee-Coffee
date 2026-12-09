@@ -1,62 +1,62 @@
 .ContactSection {
-  min-height: 100vh;
-  padding: 100px 0;
+  min-height: 60vh;
 }
 .ContactSection .row {
-  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 24px;
+}
+.ContactSection .row > * {
   display: flex;
+}
+.ContactSection .col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 6px;
+  padding: 40px 24px;
   text-align: center;
-  gap: 100px;
-  padding: 0 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    border-color 0.4s;
 }
-.ContactSection .row hr {
-  border: none;
-  height: 100px;
-  width: 2px;
-  background-color: #da9f5b;
+.ContactSection .col:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: rgba(218, 159, 91, 0.6);
 }
-.ContactSection .row svg {
-  color: #da9f5b;
-  font-size: 40px;
-  margin-bottom: 20px;
+.ContactSection .icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--gold);
+  font-size: 1.6rem;
+  transition: transform 0.4s var(--ease);
 }
-.ContactSection .row p {
-  font-size: 18px;
+.ContactSection .col:hover .icon {
+  transform: scale(1.08) rotate(-6deg);
 }
-.ContactSection .row .col {
-  cursor: pointer;
-  transition: 0.3s;
+.ContactSection .label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-700);
 }
-.ContactSection .row .col:hover {
-  transform: scale(1.1);
-}
-@media (max-width: 1024px) {
-  .ContactSection .row {
-    gap: 80px;
-  }
-  .ContactSection .row hr {
-    width: 1.5px;
-  }
-  .ContactSection .row svg {
-    font-size: 30px;
-  }
-  .ContactSection .row p {
-    font-size: 15px;
-  }
-}
-@media (max-width: 768px) {
-    .ContactSection .title-section  .detals{
-        font-size: 25px;
-    }
-  .ContactSection .row {
-    gap: 30px;
-    flex-direction: column;
-  }
-  .ContactSection .row hr {
-    width: 100px;
-    height: 1.5px;
-  }
-
+.ContactSection .col p {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--espresso);
+  overflow-wrap: anywhere;
 }

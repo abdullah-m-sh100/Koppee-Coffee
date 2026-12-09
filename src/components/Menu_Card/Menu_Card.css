@@ -1,34 +1,60 @@
 .Menu_Card {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 20px;
+  padding: 18px 0;
 }
-.Menu_Card .image {
-  position: relative;
-}
-.Menu_Card img {
+.Menu_Card .thumb {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
   border-radius: 50%;
-  width: 113px;
+  border: 3px solid var(--cream-200);
+  box-shadow: 0 6px 16px -6px rgba(51, 33, 29, 0.35);
+  transition: transform 0.5s var(--ease);
 }
-.Menu_Card .price {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  background-color: #da9f5b;
-  height: 45px;
-  width: 45px;
+.Menu_Card:hover .thumb {
+  transform: rotate(-6deg) scale(1.06);
+}
+.Menu_Card .texts {
+  flex: 1;
+  min-width: 0;
+}
+.Menu_Card .head {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  font-size: 20px;
+  align-items: baseline;
+  gap: 10px;
 }
-.Menu_Card .texts h2 {
-  font-size: 24px;
-  font-weight: 300;
-  margin-bottom: 10px;
+.Menu_Card .head h4 {
+  font-size: 1.25rem;
+  color: var(--espresso);
 }
-.Menu_Card .texts p{
-    color: #555555;line-height: 1.5;
-    max-width: 398px;
+.Menu_Card .head .dots {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted rgba(51, 33, 29, 0.28);
+  transform: translateY(-4px);
+}
+.Menu_Card .head .price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-700);
+}
+.Menu_Card .texts p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .Menu_Card {
+    gap: 14px;
+  }
+  .Menu_Card .thumb {
+    width: 68px;
+    height: 68px;
+  }
 }

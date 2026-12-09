@@ -1,26 +1,39 @@
-.Menu {
-  min-height: 100vh;
-  padding: 100px 0;
+.Menu .columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
 }
-.Menu .container{
-    margin-top: 50px;
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
+.Menu .group {
+  padding: clamp(24px, 3.4vw, 40px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
-.Menu .container  h1 {
-  margin: 20px 0 48px;
-  font-size: 40px;
-}
-.Menu .container .minuCoffee {
+.Menu .group h3 {
   display: flex;
-  align-items: start;
-  flex-direction: column;
-  gap: 48px;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--espresso);
 }
-@media (max-width: 768px){
-   .Menu .container {
-    margin-top: 20px;
-    flex-direction: column;
-   }
+.Menu .group h3::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.Menu .minuCoffee {
+  display: grid;
+}
+.Menu .minuCoffee > * + * {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .Menu .columns {
+    grid-template-columns: 1fr;
+  }
 }

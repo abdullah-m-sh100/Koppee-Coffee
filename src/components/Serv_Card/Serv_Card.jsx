@@ -2,17 +2,19 @@ import "./Serv_Card.css";
 
 export default function Serv_Card(prop) {
   return (
-    <div className="Serv_Card">
+    <article className="Serv_Card">
       <div className="image">
-        <img src={prop.img} alt="" />
+        <div className="photo">
+          <img src={prop.img} alt="" width="400" height="400" loading="lazy" decoding="async" />
+        </div>
+        <span className="icon" aria-hidden="true">
+          {prop.icon}
+        </span>
       </div>
       <div className="textInfo">
-        <h2 className="name">
-          <span>{prop.icon}</span>
-          {prop.name}
-        </h2>
+        <h3 className="name">{prop.name}</h3>
         <p>{prop.desorption}</p>
       </div>
-    </div>
+    </article>
   );
 }

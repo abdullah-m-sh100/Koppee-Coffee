@@ -1,112 +1,153 @@
 .Reservation {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background-image: url(../../assets/bg.jpg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--espresso-950) url(../../assets/bg.webp) center / cover;
+  box-shadow: var(--shadow-lg);
+  isolation: isolate;
   position: relative;
 }
 .Reservation::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 15px;
-  background-image: url(../../assets/overlay-top.png);
-  z-index: 99999;
-}
-.Reservation::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 15px;
-  background-image: url(../../assets/overlay-bottom.png);
-  z-index: 1000;
-}
-.Reservation::before {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background: rgba(51, 33, 29, 0.7);
-  z-index: 0;
-}
-.Reservation .ad {
-  display: flex;
-  align-items: start;
-  flex-direction: column;
-  gap: 10px;
-  color: white;
-  z-index: 1;
-  padding: 100px 50px;
-}
-.Reservation .ad h1 {
-  font-size: 71px;
-  color: #da9f5b;
-}
-.Reservation .ad h2 {
-  font-size: 39px;
-  max-width: 250px;
-}
-.Reservation .ad p {
-  font-size: 16px;
-  color: #ffffff;
-  max-width: 350px;
-  line-height: 1.5;
-  font-weight: 300;
-}
-.Reservation .ad ul li {
-  margin-bottom: 15px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-.Reservation .ad ul li svg {
-  color: #da9f5b;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(28, 17, 14, 0.9), rgba(51, 33, 29, 0.82));
 }
 
+/* ---------- offer text ---------- */
+.Reservation .ad {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(32px, 5vw, 64px);
+  color: #fff;
+}
+.Reservation .ad .big {
+  font-size: clamp(3.4rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+}
+.Reservation .ad .lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.Reservation .ad p:not(.lead) {
+  max-width: 44ch;
+  color: var(--on-dark-muted);
+  font-size: 0.95rem;
+}
+.Reservation .ad ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.Reservation .ad ul li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+}
+.Reservation .ad ul li svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(218, 159, 91, 0.2);
+  color: var(--gold);
+}
+
+/* ---------- form ---------- */
 .Reservation form {
-  padding: 100px 50px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  background-color: #34211c;
-  z-index: 1;
+  gap: 20px;
+  padding: clamp(32px, 5vw, 56px);
+  background: rgba(28, 17, 14, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
-.Reservation form h2 {
-  font-size: 39px;
-  color: #ffffff;
+.Reservation form h3 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: #fff;
+}
+.Reservation .fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.Reservation label {
+  display: grid;
+  gap: 6px;
+}
+.Reservation label.wide {
+  grid-column: 1 / -1;
+}
+.Reservation label span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
 }
 .Reservation form input,
-.Reservation form select,
-.Reservation form button {
+.Reservation form select {
   width: 100%;
   height: 50px;
-  padding: 0 24px;
-  background-color: #34211c;
-  border: 1px solid #da9f5b;
-  color: #aaa;
+  padding: 0 16px;
+  color: #fff;
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background-color 0.25s;
+}
+.Reservation form input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.Reservation form select option {
+  background: var(--espresso-900);
+  color: #fff;
+}
+.Reservation form input:hover,
+.Reservation form select:hover {
+  border-color: rgba(255, 255, 255, 0.4);
 }
 .Reservation form input:focus,
 .Reservation form select:focus {
   outline: none;
-  box-shadow: 0 0 0px 2px #da9f5b6a;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(218, 159, 91, 0.25);
 }
-.Reservation form button {
-  background-color: #da9f5b;
-  color: black;
-  height: 57px;
-  font-size: 18px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 500;
+.Reservation form .btn {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
 }
-@media (max-width: 768px) {
+
+@media (max-width: 900px) {
   .Reservation {
-    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .Reservation form {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+@media (max-width: 480px) {
+  .Reservation .fields {
     grid-template-columns: 1fr;
   }
 }

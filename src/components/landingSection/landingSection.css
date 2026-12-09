@@ -1,44 +1,66 @@
 .landingSection {
-  height: 60vh;
-  background-image: url(../../assets/bg.jpg);
   position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
+  display: grid;
+  place-items: center;
+  min-height: clamp(320px, 46vh, 460px);
+  padding: calc(var(--nav-h) + 28px) 0 64px;
+  color: #fff;
+  background: var(--espresso-950) url(../../assets/bg.webp) center / cover;
+  isolation: isolate;
 }
 .landingSection::before {
   content: "";
-  height: 100%;
-  width: 100%;
-  top: 0;
-  left: 0;
   position: absolute;
-  background-color: rgba(51, 33, 29, 0.9);
-  z-index: 4;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(28, 17, 14, 0.94), rgba(51, 33, 29, 0.86));
+}
+/* torn-paper edge from the original identity */
+.landingSection::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 15px;
+  background: url(../../assets/overlay-bottom.png) repeat-x bottom left;
 }
 .landingSection .texts {
-  z-index: 1000000;
   text-align: center;
+  animation: banner-rise 0.8s var(--ease) both;
+}
+@keyframes banner-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
 }
 .landingSection .texts h1 {
-  font-size: 54px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 .landingSection .texts .row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
 }
-.landingSection .texts .row p{
-    color: white;
+.landingSection .texts .row [aria-current] {
+  color: var(--gold);
 }
-.landingSection .texts .row .linkToHome{
-    cursor: pointer;
+.landingSection .texts .linkToHome {
+  transition: color 0.25s;
 }
-.landingSection .texts .row .linkToHome:hover{
-    text-decoration: underline;
+.landingSection .texts .linkToHome:hover {
+  color: #fff;
 }
